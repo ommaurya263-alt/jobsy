@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(-45deg, #000000, #1a1a1a, #ffffff, #e5e5e5);
+      background-size: 400% 400%;
+      animation: gradientMove 2s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .fade-box {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      z-index: 9999;
+      animation: fadeInOut 4s ease forwards;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -20px); }
+      10% { opacity: 1; transform: translate(-50%, 0); }
+      90% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -20px); }
+    }
+  </style>
+</head>
+<body class="text-black font-sans min-h-screen flex flex-col">
+
+  <!-- Black Navbar -->
+  <header class="bg-black text-white shadow-md">
+    <nav class="flex justify-center space-x-8 py-4 text-lg">
+      <a href="index.html" class="flex items-center space-x-2 hover:text-gray-300 transition">
+        <i class="bi bi-house-door"></i> <span>Home</span>
+      </a>
+      <a href="postjob.html" class="flex items-center space-x-2 hover:text-gray-300 transition">
+        <i class="bi bi-folder-plus"></i> <span>Post a Job</span>
+      </a>
+      <a href="login_signup.html" class="flex items-center space-x-2 hover:text-gray-300 transition font-semibold underline">
+        <i class="bi bi-person"></i> <span>Sign In</span>
+      </a>
+      <a href="#" class="flex items-center space-x-2 hover:text-gray-300 transition">
+        <i class="bi bi-globe"></i> <span>Portfolio Hub</span>
+        <i class="bi bi-caret-down-fill text-xs"></i>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Auth Container -->
+  <div class="flex flex-col md:flex-row w-full max-w-4xl mx-auto mt-16 rounded-2xl shadow-2xl overflow-hidden bg-white">
+
+    <!-- Left Panel: Black Background -->
+    <div class="bg-black text-white flex flex-col items-center justify-center p-10 md:w-1/2">
+      <h2 class="text-3xl font-bold mb-4" id="panelTitle">Welcome!</h2>
+      <p class="mb-6 text-center text-gray-300">Click below to switch between login & signup</p>
+      <button id="toggleBtn" class="border border-white px-8 py-2 rounded-full hover:bg-white hover:text-black transition duration-300">Switch</button>
+    </div>
+
+    <!-- Right Panel: White Background -->
+    <div class="bg-white text-black p-10 md:w-1/2">
+      <h2 class="text-2xl font-semibold mb-6" id="formTitle">Create Account</h2>
+      <form id="authForm" class="space-y-4">
+        <input type="text" placeholder="Name" required class="w-full px-4 py-3 bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-black transition" id="nameField" />
+        <input type="email" placeholder="Email" required class="w-full px-4 py-3 bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-black transition" />
+        <input type="password" placeholder="Password" required class="w-full px-4 py-3 bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-black transition" />
+        <button type="submit" class="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition duration-300 font-semibold">Sign Up</button>
+      </form>
+
+      <!-- Social Login Buttons -->
+      <div class="mt-6 space-y-3">
+        <button class="w-full flex items-center justify-center gap-3 bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition duration-300">
+          <i class="bi bi-google"></i> Continue with Google
+        </button>
+        <button class="w-full flex items-center justify-center gap-3 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+          <i class="bi bi-facebook"></i> Continue with Facebook
+        </button>
+      </div>
+
+      <!-- Extra Links -->
+      <p class="text-sm text-gray-500 mt-6 text-center">
+        By signing up, you agree to our 
+        <a href="#" class="text-black underline hover:text-gray-700">Terms</a> & 
+        <a href="#" class="text-black underline hover:text-gray-700">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Welcome Message Container -->
+  <div id="messageBox" class="fade-box hidden"></div>
+
+  <!-- Toggle Script -->
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const formTitle = document.getElementById("formTitle");
+    const panelTitle = document.getElementById("panelTitle");
+    const authForm = document.getElementById("authForm");
+    const nameField = document.getElementById("nameField");
+    const messageBox = document.getElementById("messageBox");
+
+    let isSignUp = true;
+
+    toggleBtn.onclick = () => {
+      isSignUp = !isSignUp;
+
+      if (isSignUp) {
+        formTitle.textContent = "Create Account";
+        panelTitle.textContent = "Welcome!";
+        nameField.style.display = "block";
+        authForm.querySelector("button").textContent = "Sign Up";
+      } else {
+        formTitle.textContent = "Sign In";
+        panelTitle.textContent = "Hello Again!";
+        nameField.style.display = "none";
+        authForm.querySelector("button").textContent = "Sign In";
+      }
+    };
+
+    // Show message box with animation
+    function showMessage(message) {
+      messageBox.textContent = message;
+      messageBox.classList.remove("hidden");
+      setTimeout(() => {
+        messageBox.classList.add("hidden");
+      }, 4000);
+    }
+
+    // Form submission logic
+    authForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let userName;
+
+      if (isSignUp) {
+        userName = nameField.value.trim();
+        if (!userName) userName = "User";
+        showMessage(`✅ Signup successful! Welcome, ${userName}.`);
+      } else {
+        userName = "User"; // Could later pull real username
+        showMessage(`✅ Login successful! Welcome back, ${userName}.`);
+      }
+
+      authForm.reset();
+    });
+  </script>
+</body>
+</html>

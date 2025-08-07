@@ -1,0 +1,29 @@
+body {
+  background: #f06d6d;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card3d {
+  width: 300px;
+  height: 200px;
+  margin: 0 auto;
+  background: linear-gradient(145deg, #ffffff, #e6e6e6);
+  border-radius: 20px;
+  box-shadow: 20px 20px 60px #d1d1d1,
+              -20px -20px 60px #ffffff;
+  transform-style: preserve-3d;
+  transition: transform 0.3s;
+}
+
+.card3d:hover {
+  transform: rotateY(15deg) rotateX(15deg);
+}
+
+.job-card {
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.job-card:hover {
+  transform: scale(1.03) rotateY(5deg);
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Profile - Jobsy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    /* Black Navbar */
+    .navbar {
+      background-color: #000000;
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #ffffff !important;
+    }
+
+    .navbar-brand:hover,
+    .nav-link:hover {
+      color: #dddddd !important;
+    }
+
+    .profile-header {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid black;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 100%;
+    }
+
+    .main-content {
+      padding-top: 100px;
+    }
+
+    .section {
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      border-radius: 15px;
+      border: 1px solid #ddd;
+      background-color: #ffffff;
+      color: #000000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .list-group-item {
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+    }
+
+    h4 {
+      border-bottom: 2px solid #000000;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #000;
+    }
+
+    a:hover {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Jobsy</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="bi bi-briefcase"></i> Jobs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="bi bi-person"></i> Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="profile-header">
+    <h1 class="fw-bold">Om Maurya</h1>
+    <p>Software Developer | Web Enthusiast | Open to Work</p>
+    <img src="https://via.placeholder.com/150" class="profile-img" alt="Profile Picture">
+  </div>
+
+  <!-- Main Content -->
+  <div class="container main-content text-center">
+    <!-- Basic Info -->
+    <h2 class="mt-4">Om Maurya</h2>
+    <p class="text-muted">Lucknow, Uttar Pradesh, India · <a href="#">Contact info</a></p>
+
+    <!-- About Section -->
+    <div class="section text-start">
+      <h4><i class="bi bi-person-lines-fill"></i> About</h4>
+      <p>I am a passionate software developer skilled in HTML, CSS, JavaScript, and modern web frameworks. Looking for opportunities to work on innovative products.</p>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="section text-start">
+      <h4><i class="bi bi-briefcase-fill"></i> Experience</h4>
+      <div class="card p-3 mb-3">
+        <h5 class="fw-semibold">Frontend Developer</h5>
+        <p class="text-muted">ABC Tech Solutions · Full-time</p>
+        <p>Jan 2023 – Present · Remote</p>
+        <p>Working on responsive websites and web apps using React and Bootstrap. Built a custom UI library for in-house tools.</p>
+      </div>
+      <div class="card p-3 mb-3">
+        <h5 class="fw-semibold">Intern - Web Development</h5>
+        <p class="text-muted">XYZ Software · Internship</p>
+        <p>Jun 2022 – Dec 2022</p>
+        <p>Designed landing pages, fixed bugs in existing systems, and collaborated on small-scale Laravel projects.</p>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="section text-start">
+      <h4><i class="bi bi-lightning-fill"></i> Skills</h4>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">HTML / CSS / JavaScript</li>
+        <li class="list-group-item">Bootstrap / Tailwind CSS</li>
+        <li class="list-group-item">React.js / Node.js</li>
+        <li class="list-group-item">Git & GitHub</li>
+      </ul>
+    </div>
+
+    <!-- Education Section -->
+    <div class="section text-start">
+      <h4><i class="bi bi-mortarboard-fill"></i> Education</h4>
+      <div class="card p-3">
+        <h5 class="fw-semibold">Dr. A.P.J. Abdul Kalam Technical University</h5>
+        <p class="text-muted">Bachelor of Technology - B.Tech, Computer Science</p>
+        <p>2020 – 2024</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

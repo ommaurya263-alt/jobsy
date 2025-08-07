@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Filter Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .filter-container {
+      width: 720px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transform: scale(0.95);
+      opacity: 0;
+      animation: fadeInScale 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInScale {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    header {
+      font-weight: 700;
+      font-size: 1.6rem;
+      padding: 20px 28px;
+      border-bottom: 1px solid #eee;
+      color: #3a3a50;
+      background: linear-gradient(90deg, #f4f6f9, #eef1f5);
+    }
+
+    .filter-body {
+      display: flex;
+    }
+
+    .menu {
+      background: #f8f9fc;
+      width: 200px;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-right: 1px solid #eee;
+    }
+
+    .menu-item {
+      padding: 14px 24px;
+      font-size: 1rem;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .menu-item:hover {
+      background: #eef1f5;
+    }
+
+    .menu-item.selected {
+      background: #3a6f59;
+      color: white;
+      font-weight: 700;
+      border-left: 4px solid #2f553f;
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 28px;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .content h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      color: #3a3a50;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .option label {
+      margin-left: 12px;
+      font-size: 1rem;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+
+    .btn {
+      min-width: 140px;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      padding: 10px 0;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn.clear {
+      background: #f1f1f1;
+      color: #888;
+    }
+
+    .btn.clear:hover {
+      background: #e2e2e2;
+    }
+
+    .btn.apply {
+      background: #ccc;
+      color: #fff;
+      cursor: not-allowed;
+    }
+
+    .btn.apply.enabled {
+      background: #3a6f59;
+      cursor: pointer;
+    }
+
+    .content-list {
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .content-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .content-list::-webkit-scrollbar-thumb {
+      background: #bbb;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="filter-container">
+    <header>All filters</header>
+    <div class="filter-body">
+      <nav class="menu">
+        <button class="menu-item selected">Posted in</button>
+        <button class="menu-item">Distance</button>
+        <button class="menu-item">Salary</button>
+        <button class="menu-item">Work mode</button>
+        <button class="menu-item">Work type</button>
+      </nav>
+      <div class="content">
+        <h2>Posted in</h2>
+        <div class="content-list">
+          <div class="option"><input type="radio" name="posted" id="all" checked><label for="all">All</label></div>
+          <div class="option"><input type="radio" name="posted" id="24h"><label for="24h">Last 24 hours</label></div>
+          <div class="option"><input type="radio" name="posted" id="3d"><label for="3d">Last 3 days</label></div>
+          <div class="option"><input type="radio" name="posted" id="7d"><label for="7d">Last 7 days</label></div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn clear">Clear filters</button>
+      <button class="btn apply">Apply</button>
+    </div>
+  </div>
+</body>
+</html>
